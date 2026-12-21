@@ -37,7 +37,7 @@ class CommandTree(Tree[CommandSchema]):
         ) -> TreeNode[CommandSchema]:
             data = {key: data[key] for key in sorted(data)}
             for cmd_name, cmd_data in data.items():
-                if cmd_name == self.command_name:
+                if cmd_name == self.command_name and node is not self.root:
                     continue
                 if cmd_data.subcommands:
                     label = Text(cmd_name)
