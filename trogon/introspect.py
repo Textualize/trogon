@@ -172,7 +172,7 @@ def introspect_click_app(app: BaseCommand) -> dict[CommandName, CommandSchema]:
 
     # Special case for the root group
     if isinstance(app, click.Group):
-        root_cmd_name = CommandName("root")
+        root_cmd_name = CommandName(app.name or "root")
         data[root_cmd_name] = process_command(root_cmd_name, app)
         app = data[root_cmd_name]
 
